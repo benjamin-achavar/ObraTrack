@@ -1416,6 +1416,7 @@ class DataService {
       subtotal: (Number(datos.cantidad) || 1) * (Number(datos.precio_unitario) || 1000),
       categoria: datos.categoria || 'obra_gruesa',
       proveedor: datos.proveedor || 'Construmart',
+      comprado: false,
     });
   }
 

@@ -108,7 +108,7 @@ export interface MaterialProyecto {
   precio_unitario: number;
   subtotal: number;
   proveedor?: string;
-  comprado: boolean;
+  comprado?: boolean;
   created_at?: string;
 }
 
