@@ -418,7 +418,7 @@ Responde como Copiloto de Obras experto:`;
 
     // Detectar si incluye acción estructurada
     let accion: any = null;
-    const actionMatch = rawText.match(/\[ACCION_OBRA:\s*(\{.*?\})\s*\]/s);
+    const actionMatch = rawText.match(/\[ACCION_OBRA:\s*(\{[\s\S]*?\})\s*\]/);
     if (actionMatch) {
       try {
         accion = JSON.parse(actionMatch[1]);
