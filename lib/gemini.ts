@@ -261,7 +261,7 @@ export async function chatAsesorObrasGemini(
       trabajadores?: Array<{ id: string; nombre: string; rol?: string }>;
       actividades?: Array<{ id: string; nombre: string; porcentaje_avance: number; estado: string }>;
       imprevistos?: Array<{ id: string; descripcion: string; monto: number }>;
-      pagos?: Array<{ id: string; monto: number; estado: string; metodo?: string; fecha?: string }>;
+      pagos?: Array<{ id: string; monto: number; estado?: string; metodo?: string; fecha?: string }>;
       materiales?: Array<{ id: string; nombre: string; cantidad: number; subtotal?: number }>;
     }>;
     trabajadores?: Array<{ id: string; nombre: string; rol?: string; telefono_whatsapp?: string; email?: string }>;

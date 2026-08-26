@@ -7,6 +7,9 @@ import {
   Usuario,
   Cliente,
   UserRole,
+  ProjectStatus,
+  ActivityStatus,
+  PaymentMethod,
   CotizacionEstimacion,
   SubscriptionPlanId,
   MaterialProyecto,
@@ -946,7 +949,7 @@ class DataService {
     proyecto_id?: string;
     proyecto_nombre?: string;
     nuevo_nombre?: string;
-    estado?: 'activo' | 'pausado' | 'terminado' | 'cancelado';
+    estado?: ProjectStatus;
     monto?: number;
     comuna?: string;
     direccion?: string;
@@ -1211,7 +1214,7 @@ class DataService {
     proyecto_nombre?: string;
     nuevo_nombre?: string;
     porcentaje_avance?: number;
-    estado?: 'pendiente' | 'en_curso' | 'terminada';
+    estado?: ActivityStatus;
     fecha_inicio?: string;
     fecha_termino?: string;
   }): Actividad | null {
@@ -1260,7 +1263,7 @@ class DataService {
     proyecto_id?: string;
     proyecto_nombre?: string;
     monto: number;
-    metodo?: 'transferencia' | 'efectivo' | 'cheque';
+    metodo?: PaymentMethod;
     estado?: 'pendiente' | 'pagado';
     nota?: string;
     fecha?: string;
@@ -1289,7 +1292,7 @@ class DataService {
     proyecto_nombre?: string;
     monto?: number;
     estado?: 'pendiente' | 'pagado';
-    metodo?: 'transferencia' | 'efectivo' | 'cheque';
+    metodo?: PaymentMethod;
     nota?: string;
   }): Pago | null {
     const allPagos = this.getItem<Pago[]>(KEYS.PAGOS, INITIAL_PAGOS);

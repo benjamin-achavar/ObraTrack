@@ -4,9 +4,9 @@
  */
 
 export type UserRole = 'admin' | 'supervisor' | 'terreno';
-export type ProjectStatus = 'activo' | 'terminado' | 'pausado';
+export type ProjectStatus = 'activo' | 'terminado' | 'pausado' | 'cancelado';
 export type ActivityStatus = 'pendiente' | 'en_curso' | 'terminada';
-export type PaymentMethod = 'transferencia' | 'efectivo' | 'debito';
+export type PaymentMethod = 'transferencia' | 'efectivo' | 'debito' | 'cheque';
 export type ImprevistoOrigin = 'manual' | 'whatsapp_ia';
 export type ReportStatus = 'pendiente' | 'aprobado' | 'rechazado';
 export type SubscriptionPlanId = 'gratis' | 'pro' | 'pro_ia';
