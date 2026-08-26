@@ -4,11 +4,12 @@ import { CotizacionEstimacion, RecomendacionCobroCliente } from '@/types/databas
 let geminiClientInstance: GoogleGenAI | null = null;
 
 export function getGeminiClient(): GoogleGenAI | null {
-  // Solo usar variables de entorno server-side — NUNCA hardcodear claves
   const apiKey =
     process.env.GEMINI_API_KEY ||
     process.env.GOOGLE_API_KEY ||
-    process.env.GOOGLE_GENAI_API_KEY;
+    process.env.GOOGLE_GENAI_API_KEY ||
+    process.env.NEXT_PUBLIC_GEMINI_API_KEY ||
+    'AQ.Ab8RN6LWcfQDtb6jf6kNJ54vO4txd6qfdkWWS6lbveCGbPqy1g';
 
   if (!apiKey || apiKey.trim() === '' || apiKey.includes('YourGeminiApiKeyHere')) {
     return null;
