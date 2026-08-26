@@ -223,7 +223,7 @@ export default function CopilotoObreroPage() {
             tipo: 'crear_proyecto',
             titulo: `Obra Creada: ${nuevoProj.nombre}`,
             detalles: nuevoProj,
-            resultado_texto: `Monto: $${nuevoProj.monto_cotizado.toLocaleString('es-CL')} CLP • Ubicación: ${nuevoProj.comuna || 'Chile'} • Fecha inicio: ${formatDate(nuevoProj.fecha_inicio)}`,
+            resultado_texto: `Monto: $${(nuevoProj.monto_cotizado || 0).toLocaleString('es-CL')} CLP • Ubicación: ${nuevoProj.comuna || 'Chile'} • Fecha inicio: ${formatDate(nuevoProj.fecha_inicio)}`,
             link_destino: `/proyectos/${nuevoProj.id}/gantt`,
             link_texto: 'Ver Obra & Carta Gantt ➔',
           };
@@ -236,7 +236,7 @@ export default function CopilotoObreroPage() {
               tipo: 'actualizar_proyecto',
               titulo: `Obra Actualizada: ${updated.nombre}`,
               detalles: updated,
-              resultado_texto: `Estado: ${updated.estado?.toUpperCase()} • Presupuesto: $${updated.monto_cotizado?.toLocaleString('es-CL')} CLP • Ubicación: ${updated.comuna || 'Chile'}`,
+              resultado_texto: `Estado: ${(updated.estado || 'activo').toUpperCase()} • Presupuesto: $${(updated.monto_cotizado || 0).toLocaleString('es-CL')} CLP • Ubicación: ${updated.comuna || 'Chile'}`,
               link_destino: `/proyectos/${updated.id}/gantt`,
               link_texto: 'Ver Proyecto ➔',
             };
@@ -272,7 +272,7 @@ export default function CopilotoObreroPage() {
             tipo: 'crear_cliente',
             titulo: `Cliente Registrado: ${nuevoCli.nombre}`,
             detalles: nuevoCli,
-            resultado_texto: `RUT: ${nuevoCli.rut || 'S/RUT'} • Fono: ${nuevoCli.telefono} • Dir: ${nuevoCli.direccion}`,
+            resultado_texto: `RUT: ${nuevoCli.rut || 'S/RUT'} • Fono: ${nuevoCli.telefono || 'Sin fono'} • Dir: ${nuevoCli.direccion || 'Chile'}`,
             link_destino: `/clientes`,
             link_texto: 'Ver Directorio de Clientes ➔',
           };
@@ -285,7 +285,7 @@ export default function CopilotoObreroPage() {
               tipo: 'actualizar_cliente',
               titulo: `Cliente Actualizado: ${updCli.nombre}`,
               detalles: updCli,
-              resultado_texto: `RUT: ${updCli.rut || 'S/RUT'} • Teléfono: ${updCli.telefono} • Dirección: ${updCli.direccion}`,
+              resultado_texto: `RUT: ${updCli.rut || 'S/RUT'} • Teléfono: ${updCli.telefono || 'Sin fono'} • Dirección: ${updCli.direccion || 'Chile'}`,
               link_destino: `/clientes`,
               link_texto: 'Ver Clientes ➔',
             };
@@ -320,7 +320,7 @@ export default function CopilotoObreroPage() {
             tipo: 'agregar_trabajador',
             titulo: `Trabajador Incorporado: ${nuevoUser.nombre}`,
             detalles: nuevoUser,
-            resultado_texto: `Rol: ${nuevoUser.rol.toUpperCase()} • WhatsApp: ${nuevoUser.telefono_whatsapp}`,
+            resultado_texto: `Rol: ${(nuevoUser.rol || 'terreno').toUpperCase()} • WhatsApp: ${nuevoUser.telefono_whatsapp || 'Sin fono'}`,
             link_destino: `/equipo`,
             link_texto: 'Ver Equipo ➔',
           };
@@ -333,7 +333,7 @@ export default function CopilotoObreroPage() {
               tipo: 'actualizar_trabajador',
               titulo: `Trabajador Actualizado: ${updUser.nombre}`,
               detalles: updUser,
-              resultado_texto: `Rol: ${updUser.rol.toUpperCase()} • Fono: ${updUser.telefono_whatsapp} • Email: ${updUser.email}`,
+              resultado_texto: `Rol: ${(updUser.rol || 'terreno').toUpperCase()} • Fono: ${updUser.telefono_whatsapp || 'Sin fono'} • Email: ${updUser.email || ''}`,
               link_destino: `/equipo`,
               link_texto: 'Ver Equipo ➔',
             };
@@ -398,7 +398,7 @@ export default function CopilotoObreroPage() {
               tipo: 'crear_actividad',
               titulo: `Partida Creada: ${nuevaAct.nombre}`,
               detalles: nuevaAct,
-              resultado_texto: `Fechas: ${formatDate(nuevaAct.fecha_inicio)} a ${formatDate(nuevaAct.fecha_termino)} • Estado: ${nuevaAct.estado}`,
+              resultado_texto: `Fechas: ${formatDate(nuevaAct.fecha_inicio)} a ${formatDate(nuevaAct.fecha_termino)} • Estado: ${(nuevaAct.estado || 'pendiente').toUpperCase()}`,
               link_destino: `/proyectos/${nuevaAct.proyecto_id}/gantt`,
               link_texto: 'Ver Carta Gantt ➔',
             };
@@ -412,7 +412,7 @@ export default function CopilotoObreroPage() {
               tipo: 'actualizar_actividad',
               titulo: `Partida Actualizada: ${updAct.nombre}`,
               detalles: updAct,
-              resultado_texto: `Avance: ${updAct.porcentaje_avance}% • Estado: ${updAct.estado?.toUpperCase()}`,
+              resultado_texto: `Avance: ${updAct.porcentaje_avance || 0}% • Estado: ${(updAct.estado || 'pendiente').toUpperCase()}`,
               link_destino: `/proyectos/${updAct.proyecto_id}/gantt`,
               link_texto: 'Ver Carta Gantt ➔',
             };
@@ -441,13 +441,13 @@ export default function CopilotoObreroPage() {
           if (nuevoPago) {
             accionEjecutada = {
               tipo: 'registrar_pago',
-              titulo: `Cobro Registrado: $${nuevoPago.monto.toLocaleString('es-CL')} CLP`,
+              titulo: `Cobro Registrado: $${(nuevoPago.monto || 0).toLocaleString('es-CL')} CLP`,
               detalles: nuevoPago,
-              resultado_texto: `Método: ${nuevoPago.metodo.toUpperCase()} • Estado: ${nuevoPago.estado.toUpperCase()} • Fecha: ${formatDate(nuevoPago.fecha)} • Nota: ${nuevoPago.nota}`,
+              resultado_texto: `Método: ${(nuevoPago.metodo || 'transferencia').toUpperCase()} • Estado: ${(nuevoPago.estado || 'pagado').toUpperCase()} • Fecha: ${formatDate(nuevoPago.fecha)} • Nota: ${nuevoPago.nota || 'Sin nota'}`,
               link_destino: `/proyectos/${nuevoPago.proyecto_id}/finanzas`,
               link_texto: 'Ver Finanzas & Cobros ➔',
             };
-            showToast(`💰 Pago de $${nuevoPago.monto.toLocaleString('es-CL')} CLP registrado.`);
+            showToast(`💰 Pago de $${(nuevoPago.monto || 0).toLocaleString('es-CL')} CLP registrado.`);
           }
         } else if (acc.tipo === 'actualizar_pago') {
           const updPago = dataService.actualizarPagoDesdeIA(acc);
@@ -455,9 +455,9 @@ export default function CopilotoObreroPage() {
           if (updPago) {
             accionEjecutada = {
               tipo: 'actualizar_pago',
-              titulo: `Pago Modificado: $${updPago.monto.toLocaleString('es-CL')} CLP`,
+              titulo: `Pago Modificado: $${(updPago.monto || 0).toLocaleString('es-CL')} CLP`,
               detalles: updPago,
-              resultado_texto: `Estado: ${updPago.estado.toUpperCase()} • Método: ${updPago.metodo}`,
+              resultado_texto: `Estado: ${(updPago.estado || 'pagado').toUpperCase()} • Método: ${(updPago.metodo || 'transferencia').toUpperCase()}`,
               link_destino: `/proyectos/${updPago.proyecto_id}/finanzas`,
               link_texto: 'Ver Finanzas ➔',
             };
@@ -486,13 +486,13 @@ export default function CopilotoObreroPage() {
           if (nuevoImp) {
             accionEjecutada = {
               tipo: 'registrar_imprevisto',
-              titulo: `Imprevisto Registrado: $${nuevoImp.monto.toLocaleString('es-CL')} CLP`,
+              titulo: `Imprevisto Registrado: $${(nuevoImp.monto || 0).toLocaleString('es-CL')} CLP`,
               detalles: nuevoImp,
-              resultado_texto: `Detalle: "${nuevoImp.descripcion}" • Fecha: ${formatDate(nuevoImp.fecha)}`,
+              resultado_texto: `Detalle: "${nuevoImp.descripcion || ''}" • Fecha: ${formatDate(nuevoImp.fecha)}`,
               link_destino: `/proyectos/${nuevoImp.proyecto_id}/finanzas`,
               link_texto: 'Ver Finanzas & Gastos ➔',
             };
-            showToast(`⚠️ Imprevisto de $${nuevoImp.monto.toLocaleString('es-CL')} CLP anotado.`);
+            showToast(`⚠️ Imprevisto de $${(nuevoImp.monto || 0).toLocaleString('es-CL')} CLP anotado.`);
           }
         } else if (acc.tipo === 'actualizar_imprevisto') {
           const updImp = dataService.actualizarImprevistoDesdeIA(acc);
@@ -502,7 +502,7 @@ export default function CopilotoObreroPage() {
               tipo: 'actualizar_imprevisto',
               titulo: `Imprevisto Actualizado`,
               detalles: updImp,
-              resultado_texto: `Monto: $${updImp.monto.toLocaleString('es-CL')} CLP • "${updImp.descripcion}"`,
+              resultado_texto: `Monto: $${(updImp.monto || 0).toLocaleString('es-CL')} CLP • "${updImp.descripcion || ''}"`,
               link_destino: `/proyectos`,
               link_texto: 'Ver Finanzas ➔',
             };
@@ -533,7 +533,7 @@ export default function CopilotoObreroPage() {
               tipo: 'agregar_material',
               titulo: `Material Agregado: ${nuevoMat.nombre}`,
               detalles: nuevoMat,
-              resultado_texto: `Cantidad: ${nuevoMat.cantidad} ${nuevoMat.unidad} • Total: $${nuevoMat.subtotal.toLocaleString('es-CL')} CLP • Proveedor: ${nuevoMat.proveedor || 'Ferretería'}`,
+              resultado_texto: `Cantidad: ${nuevoMat.cantidad} ${nuevoMat.unidad} • Total: $${(nuevoMat.subtotal || 0).toLocaleString('es-CL')} CLP • Proveedor: ${nuevoMat.proveedor || 'Ferretería'}`,
               link_destino: `/proyectos/${nuevoMat.proyecto_id}/gantt`,
               link_texto: 'Ver Materiales de Obra ➔',
             };
@@ -564,7 +564,7 @@ export default function CopilotoObreroPage() {
               tipo: 'crear_bitacora',
               titulo: `Entrada en Bitácora de Faena`,
               detalles: nuevaBit,
-              resultado_texto: `"${nuevaBit.descripcion}" • Autor: ${nuevaBit.autor}`,
+              resultado_texto: `"${nuevaBit.nota || nuevaBit.titulo}" • Autor: ${nuevaBit.autor_nombre || 'Copiloto Obrero IA'}`,
               link_destino: `/proyectos/${nuevaBit.proyecto_id}/gantt`,
               link_texto: 'Ver Bitácora ➔',
             };
@@ -592,7 +592,7 @@ export default function CopilotoObreroPage() {
             tipo: 'agendar_visita',
             titulo: `Visita Agendada: ${nuevoEvt.titulo}`,
             detalles: nuevoEvt,
-            resultado_texto: `Fecha: ${formatDate(nuevoEvt.fecha)} a las ${nuevoEvt.hora} hrs • Lugar: ${nuevoEvt.comuna_lugar || 'En obra'}`,
+            resultado_texto: `Fecha: ${formatDate(nuevoEvt.fecha)} a las ${nuevoEvt.hora || '10:00'} hrs • Lugar: ${nuevoEvt.comuna_lugar || 'En obra'}`,
             link_destino: `/cotizador`,
             link_texto: 'Ver Agenda ➔',
           };
@@ -605,7 +605,7 @@ export default function CopilotoObreroPage() {
               tipo: 'actualizar_evento',
               titulo: `Evento Actualizado: ${updEvt.titulo}`,
               detalles: updEvt,
-              resultado_texto: `Fecha: ${formatDate(updEvt.fecha)} a las ${updEvt.hora} hrs • ${updEvt.comuna_lugar}`,
+              resultado_texto: `Fecha: ${formatDate(updEvt.fecha)} a las ${updEvt.hora || '10:00'} hrs • ${updEvt.comuna_lugar || 'Chile'}`,
               link_destino: `/cotizador`,
               link_texto: 'Ver Agenda ➔',
             };
@@ -617,7 +617,7 @@ export default function CopilotoObreroPage() {
           if (resEvt.success) {
             accionEjecutada = {
               tipo: 'toggle_evento',
-              titulo: `Hito de Agenda: ${resEvt.titulo}`,
+              titulo: `Hito de Agenda: ${resEvt.titulo || 'Evento'}`,
               detalles: acc,
               resultado_texto: resEvt.completado ? `Marcado como COMPLETADO ✓` : `Marcado como PENDIENTE ⏳`,
               link_destino: `/cotizador`,
@@ -633,7 +633,7 @@ export default function CopilotoObreroPage() {
               tipo: 'eliminar_evento',
               titulo: `Evento Eliminado`,
               detalles: acc,
-              resultado_texto: `Se eliminó "${resDelEvt.titulo || acc.titulo}" del calendario.`,
+              resultado_texto: `Se eliminó "${resDelEvt.titulo || acc.titulo || 'Evento'}" del calendario.`,
               link_destino: `/cotizador`,
               link_texto: 'Ver Agenda ➔',
             };
@@ -905,7 +905,7 @@ export default function CopilotoObreroPage() {
                           </span>
                         </div>
                         <span className="text-[10px] text-gray-500 block">
-                          📍 {p.comuna || 'Chile'} • {p.estado.toUpperCase()}
+                          📍 {p.comuna || 'Chile'} • {(p.estado || 'activo').toUpperCase()}
                         </span>
                       </Link>
                     ))
@@ -938,7 +938,7 @@ export default function CopilotoObreroPage() {
                     >
                       <div>
                         <span className="font-bold text-navy-900 block">{u.nombre}</span>
-                        <span className="text-[10px] font-mono text-gray-500">{u.rol.toUpperCase()}</span>
+                        <span className="text-[10px] font-mono text-gray-500">{(u.rol || 'terreno').toUpperCase()}</span>
                       </div>
                       {u.telefono_whatsapp && (
                         <a
