@@ -147,6 +147,7 @@ export interface Pago {
   monto: number;
   metodo: PaymentMethod;
   fecha: string;
+  estado?: 'pagado' | 'pendiente';
   nota?: string;
   created_at?: string;
 }

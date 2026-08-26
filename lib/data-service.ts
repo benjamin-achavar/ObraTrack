@@ -1449,8 +1449,10 @@ class DataService {
     return this.createBitacoraEntrada({
       proyecto_id: proj.id,
       fecha: new Date().toISOString().split('T')[0],
-      descripcion: datos.descripcion,
-      autor: datos.autor || 'Copiloto Obrero IA',
+      titulo: 'Nota de Faena IA',
+      nota: datos.descripcion,
+      autor_nombre: datos.autor || 'Copiloto Obrero IA',
+      tipo: 'avance',
       foto_url: datos.foto_url || 'https://images.unsplash.com/photo-1541888946425-d0fbb18086f6?w=800&auto=format&fit=crop&q=80',
     });
   }
