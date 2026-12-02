@@ -28,6 +28,7 @@
 ## 📑 Tabla de Contenidos
 
 - [¿Qué es ObraTrack?](#qué-es-obratrack)
+- [Vista Previa de la Plataforma](#vista-previa-de-la-plataforma)
 - [Módulos Principales del SaaS](#módulos-principales-del-saas)
 - [Capacidades Diferenciadoras Destacadas](#capacidades-diferenciadoras-destacadas)
 - [Planes de Suscripción SaaS (CLP)](#planes-de-suscripción-saas-clp)
@@ -44,6 +45,25 @@
 **ObraTrack** reemplaza planillas Excel aisladas, presupuestos informales y mensajes dispersos en WhatsApp por una **plataforma SaaS integral diseñada específicamente para la realidad operativa y normativa de la construcción en Chile**.
 
 Centraliza todo el ciclo de vida de una obra: desde la **cubicación inteligente con IA y comparación real de precios de materiales** hasta la **conversión en 1 clic a obra activa**, pasando por la planificación en **Carta Gantt táctil**, **control financiero con Estados de Pago (EDP)**, **órdenes de cambio/adicionales**, **asistencia de cuadrillas**, **actas de entrega y recepción** y **operación en terreno mediante WhatsApp**.
+
+---
+
+## Vista Previa de la Plataforma
+
+<p align="center">
+  <img src="./docs/images/obratrack-landing.png" width="760" alt="ObraTrack — Landing y Cotización APU" />
+</p>
+<p align="center">
+  <em>Landing oficial en producción (<a href="https://obratrack-cl.vercel.app">obratrack-cl.vercel.app</a>) con cotización APU en vivo y comparador de ferreterías chilenas</em>
+</p>
+
+<p align="center">
+  <img src="./docs/images/obratrack-precios.png" width="375" alt="ObraTrack — Planes CLP" />
+  <img src="./docs/images/obratrack-login.png" width="375" alt="ObraTrack — Portal de Acceso" />
+</p>
+<p align="center">
+  <em>Planes transparentes en CLP (Flow Chile) · Portal de acceso por correo o RUT chileno</em>
+</p>
 
 ---
 
